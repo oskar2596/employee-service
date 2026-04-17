@@ -1,0 +1,270 @@
+{
+	"info": {
+		"_postman_id": "d2a11e82-097c-46e9-92b2-a35fd91b9905",
+		"name": "employee service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "16404127"
+	},
+	"item": [
+		{
+			"name": "create employees",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"firstName\": \"Oscar\",\r\n    \"middleName\": \"Antonio\",\r\n    \"lastName\": \"Castro\",\r\n    \"maternalLastName\": \"Rosales\",\r\n    \"age\": 28,\r\n    \"gender\": \"M\",\r\n    \"birthDate\": \"10-10-1996\",\r\n    \"position\": \"Backend Developer\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Ana\",\r\n    \"middleName\": \"Maria\",\r\n    \"lastName\": \"Lopez\",\r\n    \"maternalLastName\": \"Hernandez\",\r\n    \"age\": 30,\r\n    \"gender\": \"F\",\r\n    \"birthDate\": \"15-05-1994\",\r\n    \"position\": \"QA Engineer\",\r\n    \"active\": true\r\n  }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/employees",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "actuator",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"firstName\": \"Oscar\",\r\n    \"middleName\": \"Antonio\",\r\n    \"lastName\": \"Castro\",\r\n    \"maternalLastName\": \"Rosales\",\r\n    \"age\": 28,\r\n    \"gender\": \"M\",\r\n    \"birthDate\": \"10-10-1996\",\r\n    \"position\": \"Backend Developer\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Ana\",\r\n    \"middleName\": \"Maria\",\r\n    \"lastName\": \"Lopez\",\r\n    \"maternalLastName\": \"Hernandez\",\r\n    \"age\": 30,\r\n    \"gender\": \"F\",\r\n    \"birthDate\": \"15-05-1994\",\r\n    \"position\": \"QA Engineer\",\r\n    \"active\": true\r\n  }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/actuator",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"actuator"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create employee",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"firstName\": \"Cristhian\",\r\n    \"middleName\": \"Uriel\",\r\n    \"lastName\": \"Castro\",\r\n    \"maternalLastName\": \"Rosales\",\r\n    \"age\": 26,\r\n    \"gender\": \"M\",\r\n    \"birthDate\": \"07-12-1999\",\r\n    \"position\": \"Backend Developer\",\r\n    \"active\": true\r\n  }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/employees",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all employees",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/employees?page=0&size=6",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "6"
+						},
+						{
+							"key": "sort",
+							"value": "firstName,asc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "search name employee",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/employees/search?name=oscar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees",
+						"search"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "firstName,asc",
+							"disabled": true
+						},
+						{
+							"key": "name",
+							"value": "oscar"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get id employee",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/employees/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees",
+						"1"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "firstName,asc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update employee",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"position\": \"Senior Java Developer\",\r\n  \"active\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/employees/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete employee",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"position\": \"Senior Java Developer\",\r\n  \"active\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/employees/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"employees",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "actuator/health",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/actuator/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"actuator",
+						"health"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
